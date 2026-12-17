@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TripRecord } from './TripRecord.js';
+import type { Isco9332SchemeEntry } from './Isco9332SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DriverRosterEntry {
+export namespace Isco9332Receipt {
   export type PropertyKeys =
-    | 'availabilityStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'driverName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSafetyCheckDate'
-    | 'rosterEntryId'
-    | 'tripId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'yearsOfExperience';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly tripRecords: $SingleLinkAccessor<TripRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9332SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AvailabilityStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly availabilityStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationLevel'
-     */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DriverName'
-     */
-    readonly driverName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +70,39 @@ export namespace DriverRosterEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastSafetyCheckDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSafetyCheckDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RosterEntryId'
+     *   display name: 'ReceiptId'
      */
-    readonly rosterEntryId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TripId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tripId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace DriverRosterEntry {
     /**
      *   property status: active
      *
-     *   display name: 'YearsOfExperience'
+     *   display name: 'VerifiedAt'
      */
-    readonly yearsOfExperience: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DriverRosterEntry, DriverRosterEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9332Receipt, Isco9332Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DriverRosterEntry.Props = keyof DriverRosterEntry.Props,
-  > = $Osdk.Instance<DriverRosterEntry, OPTIONS, K>;
+    K extends keyof Isco9332Receipt.Props = keyof Isco9332Receipt.Props,
+  > = $Osdk.Instance<Isco9332Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DriverRosterEntry.Props = keyof DriverRosterEntry.Props,
+    K extends keyof Isco9332Receipt.Props = keyof Isco9332Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DriverRosterEntry extends $ObjectTypeDefinition {
+export interface Isco9332Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DriverRosterEntry';
-  primaryKeyApiName: 'rosterEntryId';
+  apiName: 'Isco9332Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DriverRosterEntry.ObjectSet;
-    props: DriverRosterEntry.Props;
-    linksType: DriverRosterEntry.Links;
-    strictProps: DriverRosterEntry.StrictProps;
-    requiredProps: 'rosterEntryId';
-    apiName: 'DriverRosterEntry';
-    description: 'A roster entry for a driver assigned to animal-drawn vehicle operations, including certification and availability status.';
-    displayName: 'Driver Roster Entry';
+    objectSet: Isco9332Receipt.ObjectSet;
+    props: Isco9332Receipt.Props;
+    linksType: Isco9332Receipt.Links;
+    strictProps: Isco9332Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9332Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9332.';
+    displayName: 'ISCO-9332 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +160,30 @@ export interface DriverRosterEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tripRecords: $ObjectMetadata.Link<TripRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9332SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'rosterEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AvailabilityStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      availabilityStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationLevel'
-       */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DriverName'
-       */
-      driverName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +205,39 @@ export interface DriverRosterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSafetyCheckDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSafetyCheckDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RosterEntryId'
+       *   display name: 'ReceiptId'
        */
-      rosterEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TripId'
+       *   display name: 'RepositoryAnchorId'
        */
-      tripId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface DriverRosterEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'YearsOfExperience'
+       *   display name: 'VerifiedAt'
        */
-      yearsOfExperience: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DriverRosterEntry';
+    rid: 'ri.Isco9332Receipt';
     status: 'ACTIVE';
-    titleProperty: 'rosterEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DriverRosterEntry = {
+export const Isco9332Receipt = {
   type: 'object',
-  apiName: 'DriverRosterEntry',
+  apiName: 'Isco9332Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'rosterEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DriverRosterEntry',
+    rid: 'ri.Isco9332Receipt',
   },
-} satisfies DriverRosterEntry & { internalDoNotUseMetadata: { rid: string } } as DriverRosterEntry;
+} satisfies Isco9332Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9332Receipt;

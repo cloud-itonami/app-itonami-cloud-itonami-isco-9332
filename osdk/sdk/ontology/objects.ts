@@ -1,6 +1,6 @@
-export { AnimalConditionLog } from './objects/AnimalConditionLog.js';
-export { DriverRosterEntry } from './objects/DriverRosterEntry.js';
-export { GovernorGateEvent } from './objects/GovernorGateEvent.js';
-export { HarnessMaintenanceRecord } from './objects/HarnessMaintenanceRecord.js';
-export { RouteAssignment } from './objects/RouteAssignment.js';
-export { TripRecord } from './objects/TripRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco9332ConceptNode } from './objects/Isco9332ConceptNode.js';
+export { Isco9332CrosswalkEdge } from './objects/Isco9332CrosswalkEdge.js';
+export { Isco9332Receipt } from './objects/Isco9332Receipt.js';
+export { Isco9332SchemeEntry } from './objects/Isco9332SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

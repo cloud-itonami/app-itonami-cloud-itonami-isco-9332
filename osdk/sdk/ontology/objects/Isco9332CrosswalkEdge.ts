@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TripRecord } from './TripRecord.js';
+import type { Isco9332ConceptNode } from './Isco9332ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarnessMaintenanceRecord {
+export namespace Isco9332CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harnessType'
-    | 'isOperational'
-    | 'lastInspectionDate'
-    | 'maintenanceId'
-    | 'maintenanceNotes'
-    | 'repairCostYen'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tripRecords: TripRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9332ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,39 +82,33 @@ export namespace HarnessMaintenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HarnessType'
+     *   display name: 'MappingRelation'
      */
-    readonly harnessType: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly maintenanceId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceNotes'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly maintenanceNotes: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RepairCostYen'
-     */
-    readonly repairCostYen: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace HarnessMaintenanceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarnessMaintenanceRecord, HarnessMaintenanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9332CrosswalkEdge, Isco9332CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarnessMaintenanceRecord.Props = keyof HarnessMaintenanceRecord.Props,
-  > = $Osdk.Instance<HarnessMaintenanceRecord, OPTIONS, K>;
+    K extends keyof Isco9332CrosswalkEdge.Props = keyof Isco9332CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9332CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarnessMaintenanceRecord.Props = keyof HarnessMaintenanceRecord.Props,
+    K extends keyof Isco9332CrosswalkEdge.Props = keyof Isco9332CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarnessMaintenanceRecord extends $ObjectTypeDefinition {
+export interface Isco9332CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarnessMaintenanceRecord';
-  primaryKeyApiName: 'maintenanceId';
+  apiName: 'Isco9332CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarnessMaintenanceRecord.ObjectSet;
-    props: HarnessMaintenanceRecord.Props;
-    linksType: HarnessMaintenanceRecord.Links;
-    strictProps: HarnessMaintenanceRecord.StrictProps;
-    requiredProps: 'maintenanceId';
-    apiName: 'HarnessMaintenanceRecord';
-    description: 'Maintenance coordination record for vehicle harness and equipment, tracking inspection and repair cycles.';
-    displayName: 'Harness Maintenance Record';
+    objectSet: Isco9332CrosswalkEdge.ObjectSet;
+    props: Isco9332CrosswalkEdge.Props;
+    linksType: Isco9332CrosswalkEdge.Links;
+    strictProps: Isco9332CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9332CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9332 concepts to external registries.';
+    displayName: 'ISCO-9332 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,42 @@ export interface HarnessMaintenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tripRecords: $ObjectMetadata.Link<TripRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco9332ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'maintenanceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +217,33 @@ export interface HarnessMaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarnessType'
+       *   display name: 'MappingRelation'
        */
-      harnessType: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceId'
+       *   display name: 'TargetConceptCode'
        */
-      maintenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceNotes'
+       *   display name: 'TargetSchemeCode'
        */
-      maintenanceNotes: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RepairCostYen'
-       */
-      repairCostYen: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface HarnessMaintenanceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarnessMaintenanceRecord';
+    rid: 'ri.Isco9332CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'maintenanceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarnessMaintenanceRecord = {
+export const Isco9332CrosswalkEdge = {
   type: 'object',
-  apiName: 'HarnessMaintenanceRecord',
+  apiName: 'Isco9332CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'maintenanceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarnessMaintenanceRecord',
+    rid: 'ri.Isco9332CrosswalkEdge',
   },
-} satisfies HarnessMaintenanceRecord & { internalDoNotUseMetadata: { rid: string } } as HarnessMaintenanceRecord;
+} satisfies Isco9332CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9332CrosswalkEdge;
