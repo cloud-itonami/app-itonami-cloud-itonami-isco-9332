@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logHarnessMaintenance {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,41 +53,35 @@ export namespace logHarnessMaintenance {
       nullable: false;
       type: 'string';
     };
-    harnessType: {
-      displayName: 'HarnessType';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastInspectionDate: {
-      displayName: 'LastInspectionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    maintenanceId: {
-      displayName: 'MaintenanceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    maintenanceNotes: {
-      displayName: 'MaintenanceNotes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    repairCostYen: {
-      displayName: 'RepairCostYen';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,16 @@ export namespace logHarnessMaintenance {
   };
 
   /**
-   * Records an inspection or repair event for vehicle harness equipment.
+   * Record a verified crosswalk edge from ISCO-9332.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,17 +115,15 @@ export namespace logHarnessMaintenance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harnessType: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastInspectionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly maintenanceId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly maintenanceNotes?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly repairCostYen: ActionParam.PrimitiveType<'double'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace logHarnessMaintenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records an inspection or repair event for vehicle harness equipment.
+     * Record a verified crosswalk edge from ISCO-9332.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logHarnessMaintenance.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logHarnessMaintenance.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records an inspection or repair event for vehicle harness equipment.
+ * Record a verified crosswalk edge from ISCO-9332.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} harnessType
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastInspectionDate
- * @param {ActionParam.PrimitiveType<"string">} maintenanceId
- * @param {ActionParam.PrimitiveType<"string">} [maintenanceNotes]
- * @param {ActionParam.PrimitiveType<"double">} repairCostYen
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logHarnessMaintenance extends ActionDefinition<logHarnessMaintenance.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logHarnessMaintenance';
-    description: 'Records an inspection or repair event for vehicle harness equipment.';
-    displayName: 'Log Harness Maintenance';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-9332.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      HarnessMaintenanceRecord: {
+      Isco9332CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: logHarnessMaintenance.ParamsDefinition;
-    rid: 'ri.action.log-harness-maintenance';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-harness-maintenance';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: logHarnessMaintenance.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'logHarnessMaintenance';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'log-harness-maintenance';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logHarnessMaintenance: logHarnessMaintenance = {
-  apiName: 'logHarnessMaintenance',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'log-harness-maintenance',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
